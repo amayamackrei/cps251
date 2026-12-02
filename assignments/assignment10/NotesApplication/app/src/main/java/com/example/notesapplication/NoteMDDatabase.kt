@@ -5,19 +5,19 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 
-@Database(entities = [`NoteMD.kt`::class], version = 1, exportSchema = false)
-abstract class `NoteMDDatabase.kt` : RoomDatabase() {
-    abstract fun noteMDDao(): `NoteMDDao.kt`
+@Database(entities = [NoteMD::class], version = 1, exportSchema = false)
+abstract class NoteMDDatabase : RoomDatabase() {
+    abstract fun noteMDDao(): NoteMDDao
 
     companion object {
         @Volatile
-        private var INSTANCE: `NoteMDDatabase.kt`? = null
+        private var INSTANCE: NoteMDDatabase? = null
 
-        fun getDatabase(context: Context): `NoteMDDatabase.kt` {
+        fun getDatabase(context: Context): NoteMDDatabase {
             return INSTANCE ?: synchronized(this) {
                 val instance = Room.databaseBuilder(
                     context.applicationContext,
-                    `NoteMDDatabase.kt`::class.java,
+                    NoteMDDatabase::class.java,
                     "note_md_db"
                 )
                     .fallbackToDestructiveMigration()
